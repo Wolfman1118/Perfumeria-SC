@@ -161,8 +161,22 @@ function initNav(){
   });
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('main-nav');
-  if (toggle){
-    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  if (toggle && nav){
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !nav.classList.contains('open');
+      nav.classList.toggle('open', willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+      toggle.setAttribute('aria-label', willOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
   }
 }
 
