@@ -143,6 +143,7 @@ p{ margin:0; }
   color: var(--white);
   min-height: 78vh;
   display:flex; align-items:center;
+  margin:auto; max-width: var(--maxw); padding: 0 clamp(20px,5vw,56px);
 }
 .hero::before{
   content:"";
@@ -171,7 +172,9 @@ p{ margin:0; }
 }
 .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
 
-.hero-visual{ position:relative; }
+.hero-visual{ position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
 .bottle-showcase{
   position:relative; margin: 0 auto; width: min(340px, 80%);
   aspect-ratio: 3/4.2;
@@ -186,7 +189,12 @@ p{ margin:0; }
 .bottle-showcase svg{ width:62%; }
 
 /* ---------------------------------- Trust strip ---------------------------------- */
-.trust{ background: var(--cream); border-bottom:1px solid var(--line); }
+.trust{ 
+  background: var(--cream); border-bottom:1px solid var(--line);
+  margin: auto;
+    max-width: var(--maxw);
+    padding: 0 clamp(20px, 5vw, 56px);
+ }
 .trust-grid{
   display:grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
   padding: 40px 0;
