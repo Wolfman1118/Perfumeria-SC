@@ -6,40 +6,8 @@
    ========================================================================== */
 
 const money = (n) => '$' + Math.round(n).toLocaleString('es-CO');
-
-// Paleta de acentos por familia olfativa para el "monograma" del frasco
-const FAMILY_COLORS = {
-  'Amaderado':      ['#6b4a2b', '#3a2a17'],
-  'Fresco Acuático':['#7fa8c9', '#2c4a63'],
-  'Floral':         ['#d68fa0', '#8a3f52'],
-  'Oriental':       ['#8a5a9e', '#3c2447'],
-  'Cuero':          ['#7a5a3a', '#3a2818'],
-  'Frutal Dulce':   ['#e0a15a', '#a9622a'],
-  'Clásico':        ['#b9974a', '#5c4718'],
-};
-
-function bottleSVG(product, size){
-  const [c1, c2] = FAMILY_COLORS[product.family] || FAMILY_COLORS['Clásico'];
-  const mono = product.mono || 'SC';
-  const uid = 'g' + product.id.replace(/[^a-zA-Z0-9]/g,'').slice(0,24) + Math.floor(Math.random()*99999);
-  return `
-  <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(product.name)}">
-    <defs>
-      <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="${c1}"/>
-        <stop offset="1" stop-color="${c2}"/>
-      </linearGradient>
-    </defs>
-    <rect x="50" y="8" width="20" height="16" rx="3" fill="#cbb26a"/>
-    <rect x="54" y="2" width="12" height="10" rx="2" fill="#e8cb6b"/>
-    <path d="M35 34 Q35 24 50 24 L70 24 Q85 24 85 34 L92 60 Q95 70 95 84 L95 140 Q95 152 83 152 L37 152 Q25 152 25 140 L25 84 Q25 70 28 60 Z"
-          fill="url(#${uid})" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-    <rect x="30" y="70" width="60" height="46" rx="6" fill="rgba(255,255,255,.88)"/>
-    <text x="60" y="98" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700"
-          text-anchor="middle" fill="#1A1A1A">${escapeHtml(mono)}</text>
-    <rect x="35" y="34" width="50" height="6" rx="3" fill="rgba(255,255,255,.35)"/>
-  </svg>`;
-}
+const GENDER_LABELS = { dama: 'Mujer', caballero: 'Hombre', unisex: 'Unisex' };
+const CATEGORY_LABELS = { arabes: 'Árabes', nicho: 'Nicho' };
 
 function escapeHtml(str){
   return String(str).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -47,22 +15,29 @@ function escapeHtml(str){
 
 /* ---------------------------------- Product card ---------------------------------- */
 function productCardHTML(p, delay){
+  const hasPrice = Number.isFinite(p.price);
+  const details = [
+    GENDER_LABELS[p.gender] || p.gender,
+    p.brand,
+    CATEGORY_LABELS[p.category],
+  ].filter(Boolean).join(' | ');
+  const action = hasPrice
+    ? `<button class="add-btn" aria-label="Añadir ${escapeHtml(p.name)} al carrito" data-add="${p.id}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+      </button>`
+    : `<a class="consult-btn" href="https://wa.me/573225330116?text=${encodeURIComponent(`Hola, quiero consultar el precio de ${p.name}.`)}" target="_blank" rel="noopener noreferrer">Consultar</a>`;
   return `
   <article class="product-card" style="animation-delay:${delay}ms" data-id="${p.id}">
     <div class="product-media">
-      <div class="bottle-mini">${bottleSVG(p)}</div>
+      <img class="product-photo" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">
       ${FEATURED_IDS.includes(p.id) ? '<span class="badge">Destacado</span>' : ''}
-      <span class="fam">${p.family}</span>
     </div>
     <div class="product-body">
       <div class="name">${escapeHtml(p.name)}</div>
-      <div class="ml">${p.ml} ML &middot; ${p.gender === 'dama' ? 'Dama' : 'Caballero'}</div>
-      <p class="desc">${p.desc}</p>
+      <div class="ml">${escapeHtml(details)}</div>
       <div class="row-bottom">
-        <div class="price">${money(p.price)}<br><small>COP</small></div>
-        <button class="add-btn" aria-label="Añadir ${escapeHtml(p.name)} al carrito" data-add="${p.id}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
-        </button>
+        <div class="price">${hasPrice ? `${money(p.price)}<br><small>COP</small>` : '<span class="price-inquiry">Consultar precio</span>'}</div>
+        ${action}
       </div>
     </div>
   </article>`;
@@ -70,16 +45,19 @@ function productCardHTML(p, delay){
 
 /* ---------------------------------- Catalog rendering (grid + filters) ---------------------------------- */
 const gridState = {
-  todos:      { gender: 'all', family: 'all', search: '', visible: 16 },
-  caballero:  { gender: 'caballero', family: 'all', search: '', visible: 16 },
-  dama:       { gender: 'dama', family: 'all', search: '', visible: 16 },
+  todos:      { gender: 'all', search: '', visible: 16 },
+  caballero:  { gender: 'caballero', search: '', visible: 16 },
+  dama:       { gender: 'dama', search: '', visible: 16 },
+  unisex:     { gender: 'unisex', search: '', visible: 16 },
+  nicho:      { gender: 'all', category: 'nicho', search: '', visible: 16 },
+  arabes:     { gender: 'all', category: 'arabes', search: '', visible: 16 },
 };
 
 function filterProducts(view){
   const s = gridState[view];
   return PRODUCTS.filter(p => {
+    if (s.category && p.category !== s.category) return false;
     if (s.gender !== 'all' && p.gender !== s.gender) return false;
-    if (s.family !== 'all' && p.family !== s.family) return false;
     if (s.search && !p.name.toLowerCase().includes(s.search.toLowerCase())) return false;
     return true;
   });
@@ -103,11 +81,11 @@ function renderGrid(view){
 function initFilterBar(view){
   const bar = document.querySelector(`#view-${view} .filters-bar`);
   if (!bar) return;
-  bar.querySelectorAll('.chip[data-family]').forEach(chip => {
+  bar.querySelectorAll('.chip[data-gender]').forEach(chip => {
     chip.addEventListener('click', () => {
-      bar.querySelectorAll('.chip[data-family]').forEach(c => c.classList.remove('active'));
+      bar.querySelectorAll('.chip[data-gender]').forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      gridState[view].family = chip.dataset.family;
+      gridState[view].gender = chip.dataset.gender;
       gridState[view].visible = 16;
       renderGrid(view);
     });
@@ -147,9 +125,7 @@ function goToView(view){
   });
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   document.getElementById('main-nav').classList.remove('open');
-  if (view === 'todos') renderGrid('todos');
-  if (view === 'caballero') renderGrid('caballero');
-  if (view === 'dama') renderGrid('dama');
+  if (gridState[view]) renderGrid(view);
 }
 
 function initNav(){
@@ -205,12 +181,10 @@ function showToast(msg){
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   renderFeatured();
-  renderGrid('todos');
-  renderGrid('caballero');
-  renderGrid('dama');
-  initFilterBar('todos');
-  initFilterBar('caballero');
-  initFilterBar('dama');
+  Object.keys(gridState).forEach(view => {
+    renderGrid(view);
+    initFilterBar(view);
+  });
   initContactForm();
   initCart(); // cart.js
   goToView('inicio');

@@ -67,10 +67,10 @@ function renderCart(){
   } else {
     itemsEl.innerHTML = entries.map(({ product, qty }) => `
       <div class="cart-item" data-id="${product.id}">
-        <div class="mini-bottle">${bottleSVG(product)}</div>
+        <div class="mini-bottle"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}"></div>
         <div class="ci-body">
           <div class="ci-name">${escapeHtml(product.name)}</div>
-          <div class="ci-ml">${product.ml} ML</div>
+          <div class="ci-ml">${escapeHtml(product.brand)}</div>
           <div class="ci-bottom">
             <div class="qty-stepper">
               <button type="button" data-qty="-1" data-id="${product.id}" aria-label="Restar">−</button>

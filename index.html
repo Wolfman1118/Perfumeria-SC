@@ -41,6 +41,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a data-view="todos">Catalogo</a>
       <a data-view="caballero">Caballero</a>
       <a data-view="dama">Dama</a>
+      <a data-view="unisex">Unisex</a>
+      <a data-view="nicho">Nicho</a>
+      <a data-view="arabes">Árabes</a>
       <a data-view="contacto">Contacto</a>
     </nav>
 
@@ -132,6 +135,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="go">Ver fragancias →</span>
           </div>
         </div>
+        <div class="cat-card cat-unisex" data-view="unisex">
+          <div>
+            <div class="cat-label">Colección</div>
+            <h3>Unisex</h3>
+            <span class="go">Ver fragancias →</span>
+          </div>
+        </div>
+        <div class="cat-card cat-nicho" data-view="nicho">
+          <div>
+            <div class="cat-label">Colección</div>
+            <h3>Nicho</h3>
+            <span class="go">Ver fragancias →</span>
+          </div>
+        </div>
+        <div class="cat-card cat-arabes" data-view="arabes">
+          <div>
+            <div class="cat-label">Colección</div>
+            <h3>Árabes</h3>
+            <span class="go">Ver fragancias →</span>
+          </div>
+        </div>
         <div class="cat-card cat-excl" data-view="todos">
           <div>
             <div class="cat-label">Selección</div>
@@ -157,13 +181,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc result-count">— fragancias</p>
       </div>
       <div class="filters-bar">
-        <button class="chip active" data-family="all">Todas</button>
-        <button class="chip" data-family="Amaderado">Amaderado</button>
-        <button class="chip" data-family="Fresco Acuático">Fresco Acuático</button>
-        <button class="chip" data-family="Floral">Floral</button>
-        <button class="chip" data-family="Oriental">Oriental</button>
-        <button class="chip" data-family="Cuero">Cuero</button>
-        <button class="chip" data-family="Frutal Dulce">Frutal Dulce</button>
         <input class="search-input" type="text" placeholder="Buscar por nombre…">
       </div>
       <div class="product-grid"></div>
@@ -184,11 +201,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc result-count">— fragancias</p>
       </div>
       <div class="filters-bar">
-        <button class="chip active" data-family="all">Todas</button>
-        <button class="chip" data-family="Amaderado">Amaderado</button>
-        <button class="chip" data-family="Fresco Acuático">Fresco Acuático</button>
-        <button class="chip" data-family="Oriental">Oriental</button>
-        <button class="chip" data-family="Cuero">Cuero</button>
         <input class="search-input" type="text" placeholder="Buscar por nombre…">
       </div>
       <div class="product-grid"></div>
@@ -209,11 +221,74 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc result-count">— fragancias</p>
       </div>
       <div class="filters-bar">
-        <button class="chip active" data-family="all">Todas</button>
-        <button class="chip" data-family="Floral">Floral</button>
-        <button class="chip" data-family="Oriental">Oriental</button>
-        <button class="chip" data-family="Frutal Dulce">Frutal Dulce</button>
-        <button class="chip" data-family="Fresco Acuático">Fresco Acuático</button>
+        <input class="search-input" type="text" placeholder="Buscar por nombre…">
+      </div>
+      <div class="product-grid"></div>
+      <div class="load-more-wrap"><button class="btn btn-outline load-more-btn">Ver más fragancias</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ VIEW: UNISEX ============ -->
+<section class="view" id="view-unisex">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Colección</div>
+          <h2>Fragancias Unisex</h2>
+        </div>
+        <p class="desc result-count">— fragancias</p>
+      </div>
+      <div class="filters-bar">
+        <input class="search-input" type="text" placeholder="Buscar por nombre…">
+      </div>
+      <div class="product-grid"></div>
+      <div class="load-more-wrap"><button class="btn btn-outline load-more-btn">Ver más fragancias</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ VIEW: NICHO ============ -->
+<section class="view" id="view-nicho">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Colección</div>
+          <h2>Perfumería de Nicho</h2>
+        </div>
+        <p class="desc result-count">— fragancias</p>
+      </div>
+      <div class="filters-bar">
+        <button class="chip active" data-gender="all">Todos</button>
+        <button class="chip" data-gender="caballero">Hombre</button>
+        <button class="chip" data-gender="dama">Mujer</button>
+        <button class="chip" data-gender="unisex">Unisex</button>
+        <input class="search-input" type="text" placeholder="Buscar por nombre…">
+      </div>
+      <div class="product-grid"></div>
+      <div class="load-more-wrap"><button class="btn btn-outline load-more-btn">Ver más fragancias</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ VIEW: ARABES ============ -->
+<section class="view" id="view-arabes">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Colección</div>
+          <h2>Perfumes Árabes</h2>
+        </div>
+        <p class="desc result-count">— fragancias</p>
+      </div>
+      <div class="filters-bar">
+        <button class="chip active" data-gender="all">Todos</button>
+        <button class="chip" data-gender="caballero">Hombre</button>
+        <button class="chip" data-gender="dama">Mujer</button>
+        <button class="chip" data-gender="unisex">Unisex</button>
         <input class="search-input" type="text" placeholder="Buscar por nombre…">
       </div>
       <div class="product-grid"></div>
@@ -291,6 +366,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a data-view="todos">Todos</a>
         <a data-view="caballero">Caballero</a>
         <a data-view="dama">Dama</a>
+        <a data-view="unisex">Unisex</a>
+        <a data-view="nicho">Nicho</a>
+        <a data-view="arabes">Árabes</a>
       </div>
       <div>
         <h5>Contacto</h5>
