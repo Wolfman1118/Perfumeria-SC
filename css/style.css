@@ -340,18 +340,6 @@ p{ margin:0; }
 }
 .add-btn:hover{ background: var(--gold-deep); transform: scale(1.06); }
 .add-btn.added{ background: var(--gold-deep); }
-.detail-btn{
-  border:1px solid var(--line-gold);
-  border-radius:999px;
-  padding:10px 14px;
-  color:var(--ink);
-  background:var(--cream);
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-  transition:background .2s ease, color .2s ease;
-}
-.detail-btn:hover{ background:var(--ink); color:var(--white); }
 .consult-btn{ border-radius:999px; padding:10px 14px; background:var(--ink); color:var(--white); font-size:12px; font-weight:700; white-space:nowrap; }
 .consult-btn:hover{ background:var(--gold-deep); }
 

@@ -26,6 +26,11 @@ function productCardHTML(p, delay){
     p.brand,
     CATEGORY_LABELS[p.category],
   ].filter(Boolean).join(' | ');
+  const action = hasPrice
+    ? `<button type="button" class="add-btn" aria-label="Añadir ${escapeHtml(p.name)} al carrito" data-add="${p.id}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+      </button>`
+    : `<a class="consult-btn" href="https://wa.me/573225330116?text=${encodeURIComponent(`Hola, quiero consultar el precio de ${p.name}.`)}" target="_blank" rel="noopener noreferrer">Consultar</a>`;
   return `
   <article class="product-card" style="animation-delay:${delay}ms" data-product-id="${p.id}" tabindex="0" aria-label="Ver detalles de ${escapeHtml(p.name)}">
     <div class="product-media">
@@ -37,7 +42,7 @@ function productCardHTML(p, delay){
       <div class="ml">${escapeHtml(details)}</div>
       <div class="row-bottom">
         <div class="price">${hasPrice ? `${money(p.price)}<br><small>COP</small>` : '<span class="price-inquiry">Consultar precio</span>'}</div>
-        <button type="button" class="detail-btn" data-open-detail="${p.id}" aria-label="Ver detalles de ${escapeHtml(p.name)}">Ver detalles</button>
+        ${action}
       </div>
     </div>
   </article>`;

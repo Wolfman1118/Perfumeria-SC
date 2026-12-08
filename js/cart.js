@@ -26,6 +26,12 @@ function addToCart(product, offer, quantity){
   showToast(`${product.name} (${offer.label}) se añadió al carrito`);
 }
 
+function addStandardToCart(productId){
+  const product = PRODUCTS.find(item => item.id === productId);
+  if (!product || !Number.isFinite(product.price)) return;
+  addToCart(product, { key: 'original', label: 'Original', price: product.price }, 1);
+}
+
 function changeQty(cartKey, delta){
   const item = cart[cartKey];
   if (!item) return;
@@ -146,7 +152,7 @@ function initCart(){
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('[data-add]');
     if (addBtn){
-      addToCart(addBtn.dataset.add);
+      addStandardToCart(addBtn.dataset.add);
       addBtn.classList.add('added');
       setTimeout(() => addBtn.classList.remove('added'), 400);
       return;
