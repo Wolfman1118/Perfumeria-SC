@@ -8,6 +8,11 @@
 const money = (n) => '$' + Math.round(n).toLocaleString('es-CO');
 const GENDER_LABELS = { dama: 'Mujer', caballero: 'Hombre', unisex: 'Unisex' };
 const CATEGORY_LABELS = { arabes: 'Árabes', nicho: 'Nicho' };
+const REPLICA_OPTIONS = [
+  { size: 30, price: 13000 },
+  { size: 60, price: 24000 },
+  { size: 100, price: 32000 },
+];
 
 function escapeHtml(str){
   return String(str).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -21,13 +26,8 @@ function productCardHTML(p, delay){
     p.brand,
     CATEGORY_LABELS[p.category],
   ].filter(Boolean).join(' | ');
-  const action = hasPrice
-    ? `<button class="add-btn" aria-label="Añadir ${escapeHtml(p.name)} al carrito" data-add="${p.id}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
-      </button>`
-    : `<a class="consult-btn" href="https://wa.me/573225330116?text=${encodeURIComponent(`Hola, quiero consultar el precio de ${p.name}.`)}" target="_blank" rel="noopener noreferrer">Consultar</a>`;
   return `
-  <article class="product-card" style="animation-delay:${delay}ms" data-id="${p.id}">
+  <article class="product-card" style="animation-delay:${delay}ms" data-product-id="${p.id}" tabindex="0" aria-label="Ver detalles de ${escapeHtml(p.name)}">
     <div class="product-media">
       <img class="product-photo" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">
       ${FEATURED_IDS.includes(p.id) ? '<span class="badge">Destacado</span>' : ''}
@@ -37,10 +37,166 @@ function productCardHTML(p, delay){
       <div class="ml">${escapeHtml(details)}</div>
       <div class="row-bottom">
         <div class="price">${hasPrice ? `${money(p.price)}<br><small>COP</small>` : '<span class="price-inquiry">Consultar precio</span>'}</div>
-        ${action}
+        <button type="button" class="detail-btn" data-open-detail="${p.id}" aria-label="Ver detalles de ${escapeHtml(p.name)}">Ver detalles</button>
       </div>
     </div>
   </article>`;
+}
+
+/* ---------------------------------- Product details and offers ---------------------------------- */
+let activeDetailProduct = null;
+let detailPresentation = 'original';
+let detailReplicaSize = 30;
+let detailQuantity = 1;
+let detailPreviousFocus = null;
+let detailPreviousOverflow = '';
+
+function getDetailOffer(){
+  if (!activeDetailProduct) return { key: '', label: '', price: null };
+  if (detailPresentation === 'replica'){
+    const option = REPLICA_OPTIONS.find(item => item.size === detailReplicaSize);
+    return {
+      key: `replica-${detailReplicaSize}`,
+      label: `${detailReplicaSize} ml (réplica)`,
+      price: option ? option.price : null,
+    };
+  }
+  if (detailPresentation === '1.1'){
+    return { key: '1.1', label: '1.1', price: activeDetailProduct.price11 };
+  }
+  return { key: 'original', label: 'Original', price: activeDetailProduct.price };
+}
+
+function updateProductDetail(){
+  if (!activeDetailProduct) return;
+  const offer = getDetailOffer();
+  const hasPrice = Number.isFinite(offer.price);
+  const modal = document.getElementById('product-detail-modal');
+  const gallery = document.getElementById('detail-gallery');
+
+  document.getElementById('detail-product-image').src = activeDetailProduct.image;
+  document.getElementById('detail-product-image').alt = activeDetailProduct.name;
+  document.getElementById('detail-brand').textContent = activeDetailProduct.brand || '';
+  document.getElementById('detail-name').textContent = activeDetailProduct.name;
+  document.getElementById('detail-meta').textContent = [
+    GENDER_LABELS[activeDetailProduct.gender] || activeDetailProduct.gender,
+    CATEGORY_LABELS[activeDetailProduct.category],
+  ].filter(Boolean).join(' | ');
+  document.getElementById('detail-offer-label').textContent = offer.label;
+  document.getElementById('detail-price').textContent = hasPrice ? money(offer.price) : 'Precio por consultar';
+  document.getElementById('detail-quantity').textContent = detailQuantity;
+  document.getElementById('replica-size-field').hidden = detailPresentation !== 'replica';
+  gallery.classList.toggle('has-vials', detailPresentation === 'replica');
+
+  document.querySelectorAll('[data-presentation]').forEach(button => {
+    const isActive = button.dataset.presentation === detailPresentation;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+  document.querySelectorAll('[data-replica-size]').forEach(button => {
+    const isActive = Number(button.dataset.replicaSize) === detailReplicaSize;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+
+  const addButton = document.getElementById('detail-add');
+  const consultLink = document.getElementById('detail-consult');
+  document.getElementById('detail-actions').hidden = !hasPrice;
+  addButton.hidden = !hasPrice;
+  consultLink.hidden = hasPrice;
+  if (!hasPrice){
+    const message = `Hola, quiero consultar el precio de ${activeDetailProduct.name} (${offer.label}).`;
+    consultLink.href = `https://wa.me/573225330116?text=${encodeURIComponent(message)}`;
+  }
+  modal.setAttribute('aria-label', `Ficha de ${activeDetailProduct.name}`);
+}
+
+function openProductDetail(productId){
+  const product = PRODUCTS.find(item => item.id === productId);
+  if (!product) return;
+  activeDetailProduct = product;
+  detailPresentation = 'original';
+  detailReplicaSize = 30;
+  detailQuantity = 1;
+  detailPreviousFocus = document.activeElement;
+  detailPreviousOverflow = document.body.style.overflow;
+  updateProductDetail();
+  document.getElementById('product-detail-backdrop').classList.add('open');
+  const modal = document.getElementById('product-detail-modal');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('detail-close').focus();
+}
+
+function closeProductDetail(){
+  const modal = document.getElementById('product-detail-modal');
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.getElementById('product-detail-backdrop').classList.remove('open');
+  document.body.style.overflow = detailPreviousOverflow;
+  if (detailPreviousFocus && typeof detailPreviousFocus.focus === 'function') detailPreviousFocus.focus();
+  activeDetailProduct = null;
+}
+
+function initProductDetail(){
+  const modal = document.getElementById('product-detail-modal');
+  const backdrop = document.getElementById('product-detail-backdrop');
+  const options = document.getElementById('presentation-options');
+
+  document.addEventListener('click', event => {
+    const detailButton = event.target.closest('[data-open-detail]');
+    if (detailButton){
+      openProductDetail(detailButton.dataset.openDetail);
+      return;
+    }
+    const card = event.target.closest('.product-card[data-product-id]');
+    if (card && !event.target.closest('button, a, input, select, textarea')){
+      openProductDetail(card.dataset.productId);
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.classList.contains('open')){
+      closeProductDetail();
+      return;
+    }
+    const card = event.target.closest && event.target.closest('.product-card[data-product-id]');
+    if (card && event.target === card && (event.key === 'Enter' || event.key === ' ')){
+      event.preventDefault();
+      openProductDetail(card.dataset.productId);
+    }
+  });
+
+  document.getElementById('detail-close').addEventListener('click', closeProductDetail);
+  backdrop.addEventListener('click', closeProductDetail);
+  options.addEventListener('click', event => {
+    const button = event.target.closest('[data-presentation]');
+    if (!button) return;
+    detailPresentation = button.dataset.presentation;
+    updateProductDetail();
+  });
+  document.querySelector('.replica-size-options').addEventListener('click', event => {
+    const button = event.target.closest('[data-replica-size]');
+    if (!button) return;
+    detailReplicaSize = Number(button.dataset.replicaSize);
+    updateProductDetail();
+  });
+  document.getElementById('detail-quantity-minus').addEventListener('click', () => {
+    detailQuantity = Math.max(1, detailQuantity - 1);
+    updateProductDetail();
+  });
+  document.getElementById('detail-quantity-plus').addEventListener('click', () => {
+    detailQuantity += 1;
+    updateProductDetail();
+  });
+  document.getElementById('detail-add').addEventListener('click', () => {
+    const offer = getDetailOffer();
+    if (!activeDetailProduct || !Number.isFinite(offer.price)) return;
+    addToCart(activeDetailProduct, offer, detailQuantity);
+    closeProductDetail();
+  });
 }
 
 /* ---------------------------------- Catalog rendering (grid + filters) ---------------------------------- */
@@ -180,6 +336,7 @@ function showToast(msg){
 /* ---------------------------------- Init ---------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
+  initProductDetail();
   renderFeatured();
   Object.keys(gridState).forEach(view => {
     renderGrid(view);

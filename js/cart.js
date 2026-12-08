@@ -6,36 +6,36 @@
 
 const WHATSAPP_NUMBER = '573225330116';
 
-// cart: { [productId]: { product, qty } }
+// cart: { [productIdAndOffer]: { product, offer, qty } }
 const cart = {};
 
 function cartCount(){
   return Object.values(cart).reduce((sum, it) => sum + it.qty, 0);
 }
 function cartSubtotal(){
-  return Object.values(cart).reduce((sum, it) => sum + it.qty * it.product.price, 0);
+  return Object.values(cart).reduce((sum, it) => sum + it.qty * it.offer.price, 0);
 }
 
-function addToCart(productId){
-  const product = PRODUCTS.find(p => p.id === productId);
-  if (!product) return;
-  if (cart[productId]) cart[productId].qty += 1;
-  else cart[productId] = { product, qty: 1 };
+function addToCart(product, offer, quantity){
+  if (!product || !offer || !Number.isFinite(offer.price) || quantity < 1) return;
+  const cartKey = `${product.id}|${offer.key}`;
+  if (cart[cartKey]) cart[cartKey].qty += quantity;
+  else cart[cartKey] = { product, offer, qty: quantity };
   renderCart();
   bounceCartIcon();
-  showToast(`${product.name} se añadió al carrito`);
+  showToast(`${product.name} (${offer.label}) se añadió al carrito`);
 }
 
-function changeQty(productId, delta){
-  const item = cart[productId];
+function changeQty(cartKey, delta){
+  const item = cart[cartKey];
   if (!item) return;
   item.qty += delta;
-  if (item.qty <= 0) delete cart[productId];
+  if (item.qty <= 0) delete cart[cartKey];
   renderCart();
 }
 
-function removeFromCart(productId){
-  delete cart[productId];
+function removeFromCart(cartKey){
+  delete cart[cartKey];
   renderCart();
 }
 
@@ -65,21 +65,21 @@ function renderCart(){
         <p>Tu carrito está vacío.<br>Explora el catálogo y añade tu fragancia favorita.</p>
       </div>`;
   } else {
-    itemsEl.innerHTML = entries.map(({ product, qty }) => `
-      <div class="cart-item" data-id="${product.id}">
+    itemsEl.innerHTML = Object.entries(cart).map(([cartKey, { product, offer, qty }]) => `
+      <div class="cart-item" data-cart-key="${escapeHtml(cartKey)}">
         <div class="mini-bottle"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}"></div>
         <div class="ci-body">
           <div class="ci-name">${escapeHtml(product.name)}</div>
-          <div class="ci-ml">${escapeHtml(product.brand)}</div>
+          <div class="ci-ml">${escapeHtml(product.brand)} | ${escapeHtml(offer.label)}</div>
           <div class="ci-bottom">
             <div class="qty-stepper">
-              <button type="button" data-qty="-1" data-id="${product.id}" aria-label="Restar">−</button>
+              <button type="button" data-cart-qty="-1" data-cart-key="${escapeHtml(cartKey)}" aria-label="Restar">−</button>
               <span>${qty}</span>
-              <button type="button" data-qty="1" data-id="${product.id}" aria-label="Sumar">+</button>
+              <button type="button" data-cart-qty="1" data-cart-key="${escapeHtml(cartKey)}" aria-label="Sumar">+</button>
             </div>
-            <span class="ci-price">${money(product.price * qty)}</span>
+            <span class="ci-price">${money(offer.price * qty)}</span>
           </div>
-          <button type="button" class="ci-remove" data-remove="${product.id}">Eliminar</button>
+          <button type="button" class="ci-remove" data-cart-remove="${escapeHtml(cartKey)}">Eliminar</button>
         </div>
       </div>
     `).join('');
@@ -115,8 +115,8 @@ function closeCart(){
 /* ---------------------------------- WhatsApp checkout ---------------------------------- */
 function buildWhatsAppMessage(){
   const address = document.getElementById('shipping-address').value.trim();
-  const lines = Object.values(cart).map(({ product, qty }) =>
-    `- ${qty}x ${product.name} - ${money(product.price)}`
+  const lines = Object.values(cart).map(({ product, offer, qty }) =>
+    `- ${qty}x ${product.name} (${offer.label}) - ${money(offer.price)} c/u`
   );
   const total = money(cartSubtotal());
   const msg =
@@ -151,14 +151,14 @@ function initCart(){
       setTimeout(() => addBtn.classList.remove('added'), 400);
       return;
     }
-    const qtyBtn = e.target.closest('[data-qty]');
+    const qtyBtn = e.target.closest('[data-cart-qty]');
     if (qtyBtn){
-      changeQty(qtyBtn.dataset.id, parseInt(qtyBtn.dataset.qty, 10));
+      changeQty(qtyBtn.dataset.cartKey, parseInt(qtyBtn.dataset.cartQty, 10));
       return;
     }
-    const removeBtn = e.target.closest('[data-remove]');
+    const removeBtn = e.target.closest('[data-cart-remove]');
     if (removeBtn){
-      removeFromCart(removeBtn.dataset.remove);
+      removeFromCart(removeBtn.dataset.cartRemove);
       return;
     }
   });

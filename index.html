@@ -405,6 +405,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
 </nav>
 
+<!-- ============ PRODUCT DETAIL ============ -->
+<div class="product-detail-backdrop" id="product-detail-backdrop"></div>
+<section class="product-detail-modal" id="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-name" aria-hidden="true">
+  <button type="button" class="product-detail-close" id="detail-close" aria-label="Cerrar ficha de producto">×</button>
+  <div class="product-detail-layout">
+    <div class="detail-gallery" id="detail-gallery">
+      <div class="detail-main-image">
+        <img id="detail-product-image" src="" alt="">
+      </div>
+      <div class="detail-vials">
+        <img src="assets/frascos.jpeg" alt="Frascos de muestra de 5 ml y 10 ml">
+      </div>
+    </div>
+    <div class="product-detail-content">
+      <div class="eyebrow">Perfumería SC · Catálogo</div>
+      <p class="detail-brand" id="detail-brand"></p>
+      <h2 id="detail-name"></h2>
+      <p class="detail-meta" id="detail-meta"></p>
+
+      <div class="detail-field">
+        <span class="detail-label">Presentación</span>
+        <div class="presentation-options" id="presentation-options" role="group" aria-label="Seleccionar presentación">
+          <button type="button" class="presentation-option active" data-presentation="original" aria-pressed="true">Original</button>
+          <button type="button" class="presentation-option" data-presentation="1.1" aria-pressed="false">1.1</button>
+          <button type="button" class="presentation-option" data-presentation="replica" aria-pressed="false">Réplica</button>
+        </div>
+      </div>
+
+      <div class="detail-field" id="replica-size-field" hidden>
+        <span class="detail-label">Tamaño de réplica</span>
+        <div class="replica-size-options" role="group" aria-label="Seleccionar tamaño de réplica">
+          <button type="button" class="replica-size-option active" data-replica-size="30" aria-pressed="true">
+            <span>30 ml</span><strong>$13.000</strong>
+          </button>
+          <button type="button" class="replica-size-option" data-replica-size="60" aria-pressed="false">
+            <span>60 ml</span><strong>$24.000</strong>
+          </button>
+          <button type="button" class="replica-size-option" data-replica-size="100" aria-pressed="false">
+            <span>100 ml</span><strong>$32.000</strong>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-price-row">
+        <div>
+          <span class="detail-label" id="detail-offer-label">Original</span>
+          <p class="detail-price" id="detail-price" aria-live="polite"></p>
+        </div>
+        <span class="detail-currency">COP</span>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <div class="detail-quantity">
+          <span class="detail-label">Cantidad</span>
+          <div class="detail-quantity-control">
+            <button type="button" id="detail-quantity-minus" aria-label="Restar una unidad">−</button>
+            <span id="detail-quantity">1</span>
+            <button type="button" id="detail-quantity-plus" aria-label="Añadir una unidad">+</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold detail-add-btn" id="detail-add">Añadir al carrito</button>
+      </div>
+      <a class="detail-consult-link" id="detail-consult" target="_blank" rel="noopener noreferrer" hidden>Consultar disponibilidad por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CART DRAWER ============ -->
 <div class="overlay" id="cart-overlay"></div>
 <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras">
