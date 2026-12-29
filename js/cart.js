@@ -23,7 +23,6 @@ function addToCart(product, offer, quantity){
   else cart[cartKey] = { product, offer, qty: quantity };
   renderCart();
   bounceCartIcon();
-  showToast(`${product.name} (${offer.label}) se añadió al carrito`);
 }
 
 function addStandardToCart(productId){
@@ -45,6 +44,11 @@ function removeFromCart(cartKey){
   renderCart();
 }
 
+function clearCart(){
+  Object.keys(cart).forEach(cartKey => delete cart[cartKey]);
+  renderCart();
+}
+
 function bounceCartIcon(){
   const btn = document.getElementById('cart-toggle');
   btn.style.transform = 'scale(1.15)';
@@ -58,10 +62,12 @@ function renderCart(){
   const subtotalEl = document.getElementById('cart-subtotal');
   const totalEl = document.getElementById('cart-total');
   const confirmBtn = document.getElementById('cart-confirm-btn');
+  const clearBtn = document.getElementById('cart-clear');
 
   const count = cartCount();
   countEl.textContent = count;
   countEl.style.display = count > 0 ? 'flex' : 'none';
+  clearBtn.disabled = count === 0;
 
   const entries = Object.values(cart);
   if (!entries.length){
@@ -170,6 +176,7 @@ function initCart(){
   });
 
   document.getElementById('cart-toggle').addEventListener('click', openCart);
+  document.getElementById('cart-clear').addEventListener('click', clearCart);
   document.getElementById('cart-close').addEventListener('click', closeCart);
   document.getElementById('cart-overlay').addEventListener('click', closeCart);
 
