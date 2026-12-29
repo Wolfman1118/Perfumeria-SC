@@ -39,6 +39,19 @@ body{
   background: var(--white);
   -webkit-font-smoothing: antialiased;
 }
+body.christmas-theme{
+  --gold: #C8A45B;
+  --gold-soft: #F0DDA7;
+  --gold-deep: #9B3944;
+  --ink: #17392F;
+  --ink-70: rgba(23,57,47,.72);
+  --ink-45: rgba(23,57,47,.48);
+  --cream: #F5F7F0;
+  --cream-deep: #E5EDE5;
+  --line: rgba(23,57,47,.14);
+  --line-gold: rgba(200,164,91,.42);
+  --holiday-red: #A53A45;
+}
 img{ max-width:100%; display:block; }
 a{ color:inherit; text-decoration:none; }
 button{ font-family: inherit; cursor:pointer; border:none; background:none; }
@@ -669,4 +682,73 @@ p{ margin:0; }
 
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ---------------------------------- Christmas theme ---------------------------------- */
+body.christmas-theme .site-header::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:4px;
+  background:linear-gradient(90deg, #9B3944 0 33.3%, #1D5B48 33.3% 66.6%, #C8A45B 66.6% 100%);
+  pointer-events:none;
+}
+body.christmas-theme .hero{
+  background:
+    radial-gradient(600px 380px at 85% 15%, rgba(165,58,69,.22), transparent 68%),
+    radial-gradient(750px 450px at 12% 0%, rgba(240,221,167,.18), transparent 65%),
+    var(--ink);
+}
+body.christmas-theme .hero::before{
+  background:
+    radial-gradient(circle at 82% 20%, rgba(240,221,167,.24), transparent 45%),
+    radial-gradient(circle at 60% 90%, rgba(165,58,69,.16), transparent 55%);
+}
+body.christmas-theme .hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(240,221,167,.78) 1.2px, transparent 1.9px);
+  background-size:86px 120px, 132px 176px;
+  background-position:0 0, 40px 70px;
+  opacity:.45;
+  pointer-events:none;
+  animation:christmas-snowfall 16s linear infinite;
+}
+@keyframes christmas-snowfall{
+  to{ background-position:0 240px, 40px 422px; }
+}
+body.christmas-theme .hero-visual::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  z-index:0;
+  width:min(420px, 100%);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:
+    radial-gradient(circle at 50% 2%, #A53A45 0 7px, #F0DDA7 7.5px 9px, transparent 9.5px),
+    radial-gradient(circle at 84% 16%, #1D5B48 0 6px, #F0DDA7 6.5px 8px, transparent 8.5px),
+    radial-gradient(circle at 98% 50%, #A53A45 0 7px, #F0DDA7 7.5px 9px, transparent 9.5px),
+    radial-gradient(circle at 84% 84%, #1D5B48 0 6px, #F0DDA7 6.5px 8px, transparent 8.5px),
+    radial-gradient(circle at 50% 98%, #A53A45 0 7px, #F0DDA7 7.5px 9px, transparent 9.5px),
+    radial-gradient(circle at 16% 84%, #1D5B48 0 6px, #F0DDA7 6.5px 8px, transparent 8.5px),
+    radial-gradient(circle at 2% 50%, #A53A45 0 7px, #F0DDA7 7.5px 9px, transparent 9.5px),
+    radial-gradient(circle at 16% 16%, #1D5B48 0 6px, #F0DDA7 6.5px 8px, transparent 8.5px);
+  pointer-events:none;
+}
+body.christmas-theme .hero-visual .logo{ z-index:1; }
+body.christmas-theme .chip.active,
+body.christmas-theme .chip:hover{
+  border-color:var(--holiday-red);
+  color:var(--ink);
+  background:#F8ECEA;
+}
+body.christmas-theme .cart-count{ background:var(--holiday-red); }
+body.christmas-theme .site-footer{
+  background:linear-gradient(135deg, #102A24, var(--ink));
 }
