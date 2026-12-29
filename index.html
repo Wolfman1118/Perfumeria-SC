@@ -38,10 +38,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <nav class="main-nav" id="main-nav">
       <a data-view="inicio">Inicio</a>
-      <a data-view="todos">Catalogo</a>
-      <a data-view="caballero">Caballero</a>
-      <a data-view="dama">Dama</a>
-      <a data-view="unisex">Unisex</a>
+      <a data-view="todos" data-gender="all">Catalogo</a>
       <a data-view="nicho">Nicho</a>
       <a data-view="arabes">Árabes</a>
       <a data-view="contacto">Contacto</a>
@@ -69,7 +66,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1>Perfumeria <em>SC</em></h1>
         <p class="lede">Perfumes originales, 1.1 y replicas, seleccionados para todo aquel que entiende que el verdadero lujo se percibe antes de verse. Asesoría personalizada para cada frasco.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" data-view="todos">Ver catálogo</a>
+          <a class="btn btn-gold" data-view="todos" data-gender="all">Ver catálogo</a>
           <a class="btn btn-outline-light" data-view="contacto">Contacto</a>
         </div>
       </div>
@@ -120,21 +117,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="cat-grid">
-        <div class="cat-card cat-hombre" data-view="caballero">
+        <div class="cat-card cat-hombre" data-view="todos" data-gender="caballero">
           <div>
             <div class="cat-label">Colección</div>
             <h3>Caballero</h3>
             <span class="go">Ver fragancias →</span>
           </div>
         </div>
-        <div class="cat-card cat-mujer" data-view="dama">
+        <div class="cat-card cat-mujer" data-view="todos" data-gender="dama">
           <div>
             <div class="cat-label">Colección</div>
             <h3>Dama</h3>
             <span class="go">Ver fragancias →</span>
           </div>
         </div>
-        <div class="cat-card cat-unisex" data-view="unisex">
+        <div class="cat-card cat-unisex" data-view="todos" data-gender="unisex">
           <div>
             <div class="cat-label">Colección</div>
             <h3>Unisex</h3>
@@ -155,7 +152,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="go">Ver fragancias →</span>
           </div>
         </div>
-        <div class="cat-card cat-excl" data-view="todos">
+        <div class="cat-card cat-excl" data-view="todos" data-gender="all">
           <div>
             <div class="cat-label">Selección</div>
             <h3>Colección Exclusiva</h3>
@@ -183,66 +180,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button type="button" class="chip active" data-gender="all">Todos</button>
         <button type="button" class="chip" data-gender="caballero">Caballero</button>
         <button type="button" class="chip" data-gender="dama">Dama</button>
-        <input class="search-input" type="text" placeholder="Buscar por nombre…">
-      </div>
-      <div class="product-grid"></div>
-      <div class="load-more-wrap"><button class="btn btn-outline load-more-btn">Ver más fragancias</button></div>
-    </div>
-  </section>
-</section>
-
-<!-- ============ VIEW: CABALLERO ============ -->
-<section class="view" id="view-caballero">
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Colección</div>
-          <h2>Para Caballero</h2>
-        </div>
-        <p class="desc result-count">— fragancias</p>
-      </div>
-      <div class="filters-bar">
-        <input class="search-input" type="text" placeholder="Buscar por nombre…">
-      </div>
-      <div class="product-grid"></div>
-      <div class="load-more-wrap"><button class="btn btn-outline load-more-btn">Ver más fragancias</button></div>
-    </div>
-  </section>
-</section>
-
-<!-- ============ VIEW: DAMA ============ -->
-<section class="view" id="view-dama">
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Colección</div>
-          <h2>Para Dama</h2>
-        </div>
-        <p class="desc result-count">— fragancias</p>
-      </div>
-      <div class="filters-bar">
-        <input class="search-input" type="text" placeholder="Buscar por nombre…">
-      </div>
-      <div class="product-grid"></div>
-      <div class="load-more-wrap"><button class="btn btn-outline load-more-btn">Ver más fragancias</button></div>
-    </div>
-  </section>
-</section>
-
-<!-- ============ VIEW: UNISEX ============ -->
-<section class="view" id="view-unisex">
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Colección</div>
-          <h2>Fragancias Unisex</h2>
-        </div>
-        <p class="desc result-count">— fragancias</p>
-      </div>
-      <div class="filters-bar">
+        <button type="button" class="chip" data-gender="unisex">Unisex</button>
         <input class="search-input" type="text" placeholder="Buscar por nombre…">
       </div>
       <div class="product-grid"></div>
@@ -362,6 +300,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span>Perfumería SC</span>
         </div>
         <p style="font-size:13.5px;line-height:1.6;max-width:320px;">Calidad 100% asegurada en perfumes originales, 1.1, replicas y asesoría personalizada. La esencia de tu exclusividad, en cada frasco.</p>
+      </div>
+      <div>
+        <h5>Explora</h5>
+        <a data-view="inicio">Inicio</a>
+        <a data-view="todos" data-gender="all">Catálogo</a>
+        <a data-view="nicho">Perfumería de nicho</a>
+        <a data-view="arabes">Perfumes árabes</a>
+        <a data-view="contacto">Contacto</a>
       </div>
       <div>
         <h5>Contacto</h5>

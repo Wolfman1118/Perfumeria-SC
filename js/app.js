@@ -207,9 +207,6 @@ function initProductDetail(){
 /* ---------------------------------- Catalog rendering (grid + filters) ---------------------------------- */
 const gridState = {
   todos:      { gender: 'all', search: '', visible: 16 },
-  caballero:  { gender: 'caballero', search: '', visible: 16 },
-  dama:       { gender: 'dama', search: '', visible: 16 },
-  unisex:     { gender: 'unisex', search: '', visible: 16 },
   nicho:      { gender: 'all', category: 'nicho', search: '', visible: 16 },
   arabes:     { gender: 'all', category: 'arabes', search: '', visible: 16 },
 };
@@ -248,6 +245,7 @@ function initFilterBar(view){
       chip.classList.add('active');
       gridState[view].gender = chip.dataset.gender;
       gridState[view].visible = 16;
+      updateNavActive(view);
       renderGrid(view);
     });
   });
@@ -277,13 +275,28 @@ function renderFeatured(){
 }
 
 /* ---------------------------------- Navigation (SPA views) ---------------------------------- */
-function goToView(view){
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const target = document.getElementById(`view-${view}`);
-  if (target) target.classList.add('active');
+function updateNavActive(view){
   document.querySelectorAll('.main-nav a').forEach(a => {
     a.classList.toggle('active', a.dataset.view === view);
   });
+}
+
+function goToView(view, gender){
+  if (view === 'todos' && gender){
+    const state = gridState.todos;
+    state.gender = gender;
+    state.search = '';
+    state.visible = 16;
+    const bar = document.querySelector('#view-todos .filters-bar');
+    bar.querySelectorAll('.chip[data-gender]').forEach(chip => {
+      chip.classList.toggle('active', chip.dataset.gender === gender);
+    });
+    bar.querySelector('.search-input').value = '';
+  }
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById(`view-${view}`);
+  if (target) target.classList.add('active');
+  updateNavActive(view);
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   document.getElementById('main-nav').classList.remove('open');
   if (gridState[view]) renderGrid(view);
@@ -293,7 +306,7 @@ function initNav(){
   document.querySelectorAll('[data-view]').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      goToView(el.dataset.view);
+      goToView(el.dataset.view, el.dataset.gender);
     });
   });
   const toggle = document.getElementById('nav-toggle');
